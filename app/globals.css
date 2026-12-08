@@ -27,6 +27,9 @@ a { color:inherit; text-decoration:none; }
 .circle-link:hover { color:var(--ink); background:#fff; }
 .hero-side { position:absolute; right:3.4vw; bottom:122px; transform:rotate(90deg) translateX(100%); transform-origin:right bottom; margin:0; font:10px "DM Mono",monospace; letter-spacing:.1em; }
 .manifesto { display:grid; grid-template-columns:1fr 2fr; gap:6vw; padding:145px 8vw 160px 3.4vw; background:var(--paper); }
+.studio-brand { display:flex; align-items:center; gap:clamp(12px,1.6vw,24px); margin-top:24px; }
+.studio-brand img { display:block; width:clamp(54px,6vw,96px); height:auto; flex-shrink:0; mix-blend-mode:multiply; }
+.studio-brand p { margin:0; font-size:clamp(18px,2vw,29px); font-weight:700; line-height:1.12; letter-spacing:-.035em; }
 .manifesto-copy { max-width:900px; }
 .manifesto h2 { margin:0 0 40px; font-size:clamp(47px,6.3vw,103px); line-height:.88; letter-spacing:-.07em; }
 .manifesto h2 em { color:var(--purple); }
@@ -109,6 +112,12 @@ button:focus-visible,a:focus-visible { outline:3px solid #bd8aff; outline-offset
 .feature-copy h2 { font-size:clamp(58px,6.7vw,108px); }
 .footer-brand { line-height:1.1; letter-spacing:-.025em; }
 .footer-note { max-width:320px; }
+.trailer { padding:72px 3.4vw; background:#110e17; color:#fff; }
+.trailer-content { max-width:1080px; margin-inline:auto; }
+.trailer-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-bottom:20px; }
+.trailer-head h2 { margin:0; font-size:clamp(25px,4vw,54px); line-height:1.12; letter-spacing:-.04em; }
+.trailer-head a { padding-block:8px; font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.trailer-player { display:block; width:100%; height:auto; min-height:200px; aspect-ratio:16/9; border:0; background:#08060d; }
 .gameplay { background:#1a1720; color:#fff; padding:65px 3.4vw 70px; }
 .gameplay .section-head { border-bottom:1px solid #49434f; padding-bottom:20px; }
 .gallery-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin:45px 0 36px; }
@@ -160,6 +169,7 @@ figcaption>span:last-child { font:11px/1.6 "DM Mono",monospace; color:#aaa0b7; w
   .nav-logo { width:25px; height:25px; }
   .nav-cta { display:none; }
   .language-switch { gap:5px; }
+  .manifesto-copy { margin-top:40px; }
   .game-card-top { padding:20px 0; }
   .game-card-bottom { gap:25px; padding:28px 0 36px; }
   .game-card h2 { font-size:16vw; }
@@ -168,6 +178,7 @@ figcaption>span:last-child { font:11px/1.6 "DM Mono",monospace; color:#aaa0b7; w
   .feature-image-wrap img { transform:none; }
   .feature-copy { padding:64px 20px; }
   .feature-copy h2 { font-size:18vw; }
+  .trailer { padding:44px 20px; }
   .gameplay { padding:38px 20px 45px; }
   .gallery-intro { display:block; margin:32px 0; }
   .gallery-intro p { margin-top:20px; }

@@ -27,6 +27,7 @@ function readLanguagePreference(): Language | null {
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 const contactEmail = "meomiforge@gmail.com";
+const trailerId = "yXzrNopY_Ug";
 const screenshotSource = (index: number) => index === 0 ? "/images/gameplay-01-updated.webp" : `/images/gameplay-0${index + 1}.webp`;
 const times = ["00:06", "00:12", "00:18", "00:23.5", "00:31", "00:43.5"];
 const copy = {
@@ -47,7 +48,8 @@ const copy = {
     zone: "Null Zone", descriptionC: " in search of its hidden ", core: "Core", descriptionD: ", and uncover the secrets of this forbidden place.",
     genreLabel: "Genre", genreValue: "High-speed action", statusLabel: "Status", soon: "Coming soon", connect: "Get on the signal",
     coverAlt: "NULLSTRIDE cover featuring the silver-haired heroine and her glowing pink blade", poseAlt: "Portrait of the silver-haired NULLSTRIDE heroine",
-    art: "NULLSTRIDE / CHARACTER ART", gallery: "03 / Gameplay", galleryTitle: "Every stride. In motion.",
+    art: "NULLSTRIDE / CHARACTER ART", trailerTitle: "NULLSTRIDE Trailer", watchOnYouTube: "Watch on YouTube",
+    gallery: "03 / Gameplay", galleryTitle: "Every stride. In motion.",
     galleryIntro: "Actual gameplay from NULLSTRIDE. A closer look at high-speed traversal and blade combat.",
     work: "Development footage · Work in progress", enlarge: "View full screenshot", screenshot: "Gameplay screenshot", of: "of",
     captions: ["Across the megastructure", "Into the corridor", "Vertical ascent", "Along the wall", "Above the city", "Blade impact"],
@@ -74,7 +76,8 @@ const copy = {
     zone: "「零域」（Null Zone）", descriptionC: "，尋找隱藏於深處的", core: "「核心」（Core）", descriptionD: "，揭開這片禁忌之地背後的秘密。",
     genreLabel: "類型", genreValue: "高速動作", statusLabel: "狀態", soon: "敬請期待", connect: "接收最新消息",
     coverAlt: "《零域之痕》封面：銀髮女主角與發光的粉紅色能量劍", poseAlt: "《零域之痕》銀髮女主角肖像",
-    art: "零域之痕 / 角色插畫", gallery: "03 / 實機遊玩畫面", galleryTitle: "每一步，皆是動力。",
+    art: "零域之痕 / 角色插畫", trailerTitle: "《零域之痕》預告片", watchOnYouTube: "前往 YouTube 觀看",
+    gallery: "03 / 實機遊玩畫面", galleryTitle: "每一步，皆是動力。",
     galleryIntro: "《零域之痕》實際遊玩截圖，近距離感受高速跑酷與刀劍戰鬥。",
     work: "開發中畫面 · 非最終版本", enlarge: "放大截圖", screenshot: "實機截圖", of: "/",
     captions: ["穿越巨型建築", "深入通道", "垂直攀升", "沿壁疾走", "飛越城市", "利刃衝擊"],
@@ -101,7 +104,8 @@ const copy = {
     zone: "「零域」（Null Zone）", descriptionC: "，寻找隐藏在深处的", core: "「核心」（Core）", descriptionD: "，揭开这片禁地背后的秘密。",
     genreLabel: "类型", genreValue: "高速动作", statusLabel: "状态", soon: "敬请期待", connect: "接收最新消息",
     coverAlt: "《零域之痕》封面：银发女主角和她发着粉红光芒的能量剑", poseAlt: "《零域之痕》银发女主角肖像",
-    art: "零域之痕 / 角色插画", gallery: "03 / 实机游戏画面", galleryTitle: "每一步，都是动力。",
+    art: "零域之痕 / 角色插画", trailerTitle: "《零域之痕》预告片", watchOnYouTube: "前往 YouTube 观看",
+    gallery: "03 / 实机游戏画面", galleryTitle: "每一步，都是动力。",
     galleryIntro: "《零域之痕》实机截图，近距离感受高速跑酷与刀剑战斗。",
     work: "开发中画面 · 非最终版本", enlarge: "放大截图", screenshot: "实机截图", of: "/",
     captions: ["穿越巨型建筑", "深入通道", "垂直攀升", "沿墙疾跑", "飞越城市", "利刃冲击"],
@@ -191,7 +195,13 @@ export default function Home() {
         <p className="hero-side">{c.scroll}</p>
       </section>
       <section className="manifesto" id="studio">
-        <p className="eyebrow">{c.signal}</p>
+        <div>
+          <p className="eyebrow">{c.signal}</p>
+          <div className="studio-brand">
+            <img src="/meomiforge-logo.png" alt="" width={1254} height={1254} loading="lazy" />
+            <p>{c.studio}</p>
+          </div>
+        </div>
         <div className="manifesto-copy"><h2>{c.manifestoA} <em>{c.manifestoAccent}</em><br />{c.manifestoB}</h2><div className="studio-description"><p>{c.studioA}</p><p>{c.studioB}</p></div></div>
       </section>
       <section className="games" id="games">
@@ -211,6 +221,25 @@ export default function Home() {
           <p className="eyebrow">{c.meet}</p><h2>{c.moveA}<br />{c.moveB}<br /><em>{c.moveC}</em></h2>
           <div className="game-long-description"><p><strong>{language === "en" ? c.game : "《零域之痕》（NULLSTRIDE）"}</strong>{c.descriptionA}</p><p>{c.descriptionB}<strong>{c.zone}</strong>{c.descriptionC}<strong>{c.core}</strong>{c.descriptionD}</p></div>
           <div className="stat-row"><span>{c.genreLabel}</span><b>{c.genreValue}</b></div><div className="stat-row"><span>{c.statusLabel}</span><b>{c.soon}</b></div><a className="text-link" href="#contact">{c.connect} <Arrow /></a>
+        </div>
+      </section>
+      <section className="trailer" id="trailer" aria-labelledby="trailer-title">
+        <div className="trailer-content">
+          <div className="trailer-head">
+            <h2 id="trailer-title">{c.trailerTitle}</h2>
+            <a href={`https://www.youtube.com/watch?v=${trailerId}`}>{c.watchOnYouTube} <Arrow /></a>
+          </div>
+          <iframe
+            className="trailer-player"
+            src={`https://www.youtube.com/embed/${trailerId}?playsinline=1`}
+            title={c.trailerTitle}
+            width={1280}
+            height={720}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+          />
         </div>
       </section>
       <section className="gameplay" id="gameplay" aria-labelledby="gameplay-title">
