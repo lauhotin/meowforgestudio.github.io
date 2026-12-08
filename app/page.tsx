@@ -2,14 +2,37 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Language = "en" | "zh-Hant";
+const languageOptions = [
+  { value: "en", label: "EN", name: "English" },
+  { value: "zh-Hant", label: "繁中", name: "繁體中文" },
+  { value: "zh-Hans", label: "简中", name: "简体中文" },
+] as const;
+type Language = (typeof languageOptions)[number]["value"];
+
+function isLanguage(value: unknown): value is Language {
+  return languageOptions.some((option) => option.value === value);
+}
+
+function readLanguagePreference(): Language | null {
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  if (isLanguage(requested)) return requested;
+
+  try {
+    const saved = localStorage.getItem("meomi-language");
+    return isLanguage(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 const Arrow = () => <span aria-hidden="true">↗</span>;
+const contactEmail = "meomiforge@gmail.com";
 const screenshotSource = (index: number) => index === 0 ? "/images/gameplay-01-updated.webp" : `/images/gameplay-0${index + 1}.webp`;
 const times = ["00:06", "00:12", "00:18", "00:23.5", "00:31", "00:43.5"];
 const copy = {
   en: {
     studio: "Meomi Forge Studio", game: "NULLSTRIDE", home: "Meomi Forge Studio home",
-    games: "Games", about: "Studio", contact: "Contact", enter: "Enter the void", navigation: "Primary navigation",
+    games: "Games", about: "Studio", contact: "Contact", enter: "Enter the void", navigation: "Primary navigation", languageLabel: "Language",
     location: "Independent games / Hong Kong", heroA: "GAMES THAT", heroB: "LEAVE A MARK.",
     intro: "Meomi Forge Studio creates bold, kinetic worlds for players who want to feel the impact.",
     explore: "Explore our games", scroll: "SCROLL TO DISCOVER — 2026", signal: "01 / Our signal",
@@ -31,12 +54,12 @@ const copy = {
     screenshotAlts: ["The heroine leaping above an elevated industrial platform", "The heroine running through an industrial corridor", "The heroine scaling a tall orange wall", "The heroine wall-running beside an industrial structure", "The heroine traversing the side of a high-rise structure", "The heroine striking approaching mechanical enemies with her blade"],
     close: "Close screenshot", previous: "Previous screenshot", next: "Next screenshot", keyboard: "Use ← → to browse · Esc to close",
     intent: "Made with intent", statementA: "Play", statementAccent: "outside", statementB: "the expected.",
-    touch: "Keep in touch", contactSoon: "Contact channel", contactSoonB: "coming soon", future: "Follow future transmissions from Meomi Forge Studio.",
+    touch: "Keep in touch", socialLabel: "Meomi Forge Studio on X", future: "Follow future transmissions from Meomi Forge Studio.",
     curious: "MADE FOR THE CURIOUS", top: "Back to top ↑",
   },
   "zh-Hant": {
     studio: "喵米遊戲工坊", game: "零域之痕", home: "喵米遊戲工坊首頁",
-    games: "遊戲", about: "關於工坊", contact: "聯絡", enter: "踏入零域", navigation: "主要導覽",
+    games: "遊戲", about: "關於工坊", contact: "聯絡", enter: "踏入零域", navigation: "主要導覽", languageLabel: "語言",
     location: "獨立遊戲 / 香港", heroA: "打造遊戲", heroB: "留下深刻印記。",
     intro: "喵米遊戲工坊打造大膽而充滿動感的世界，為渴望感受每次衝擊的玩家而生。",
     explore: "探索我們的遊戲", scroll: "向下探索 — 2026", signal: "01 / 我們的理念",
@@ -58,28 +81,68 @@ const copy = {
     screenshotAlts: ["女主角躍過高架工業平台", "女主角穿越工業通道", "女主角攀上橙色高牆", "女主角沿著工業建築的牆壁疾走", "女主角在高層建築外側穿梭", "女主角揮劍斬向接近的機械敵人"],
     close: "關閉截圖", previous: "上一張截圖", next: "下一張截圖", keyboard: "使用 ← → 瀏覽 · Esc 關閉",
     intent: "用心創作", statementA: "跳出", statementAccent: "框架", statementB: "玩出想像。",
-    touch: "保持聯繫", contactSoon: "聯絡方式", contactSoonB: "即將公開", future: "敬請留意喵米遊戲工坊的最新消息。",
+    touch: "保持聯繫", socialLabel: "在 X 上關注喵米遊戲工坊", future: "敬請留意喵米遊戲工坊的最新消息。",
     curious: "為好奇的你而造", top: "返回頂部 ↑",
+  },
+  "zh-Hans": {
+    studio: "喵米游戏工坊", game: "零域之痕", home: "喵米游戏工坊首页",
+    games: "游戏", about: "关于工坊", contact: "联系", enter: "踏入零域", navigation: "主导航", languageLabel: "语言",
+    location: "独立游戏 / 香港", heroA: "打造游戏", heroB: "留下深刻印记。",
+    intro: "喵米游戏工坊打造大胆而充满动感的世界，为渴望感受每次冲击的玩家而生。",
+    explore: "探索我们的游戏", scroll: "向下探索 — 2026", signal: "01 / 我们的理念",
+    manifestoA: "为好奇的你", manifestoAccent: "锻造", manifestoB: "不一样的世界。",
+    studioA: "喵米游戏工坊是一家立足香港的独立游戏工作室，致力于打造小巧却令人难忘的互动体验。",
+    studioB: "我们相信，游戏不只是娱乐，也是让人喘息、反思并与生活重新建立联系的方式。",
+    development: "02 / 开发中", motion: "一个持续跃动的世界", genre: "动作 / 科幻", status: "开发中",
+    presents: "喵米游戏工坊 呈献", teaser: "穿越支离破碎的城市，让每一步都改写战斗的规则。",
+    meet: "认识《零域之痕》", moveA: "疾行", moveB: "突破", moveC: "界限。",
+    descriptionA: " 是一款节奏明快的科幻动作平台游戏，融合精准凌厉的近战剑术与高速流畅的跑酷动作。",
+    descriptionB: "在巨型建筑之间飞跃穿梭，沿墙疾跑，用手中的利刃斩破受侵蚀的机械敌人。随着探索不断深入，玩家将逐步踏入神秘的",
+    zone: "「零域」（Null Zone）", descriptionC: "，寻找隐藏在深处的", core: "「核心」（Core）", descriptionD: "，揭开这片禁地背后的秘密。",
+    genreLabel: "类型", genreValue: "高速动作", statusLabel: "状态", soon: "敬请期待", connect: "接收最新消息",
+    coverAlt: "《零域之痕》封面：银发女主角和她发着粉红光芒的能量剑", poseAlt: "《零域之痕》银发女主角肖像",
+    art: "零域之痕 / 角色插画", gallery: "03 / 实机游戏画面", galleryTitle: "每一步，都是动力。",
+    galleryIntro: "《零域之痕》实机截图，近距离感受高速跑酷与刀剑战斗。",
+    work: "开发中画面 · 非最终版本", enlarge: "放大截图", screenshot: "实机截图", of: "/",
+    captions: ["穿越巨型建筑", "深入通道", "垂直攀升", "沿墙疾跑", "飞越城市", "利刃冲击"],
+    screenshotAlts: ["女主角跃过高架工业平台", "女主角穿越工业通道", "女主角攀上橙色高墙", "女主角沿着工业建筑的墙壁疾跑", "女主角在高层建筑外侧穿梭", "女主角挥剑斩向逼近的机械敌人"],
+    close: "关闭截图", previous: "上一张截图", next: "下一张截图", keyboard: "用 ← → 浏览 · Esc 关闭",
+    intent: "用心创作", statementA: "跳出", statementAccent: "框架", statementB: "玩出想象。",
+    touch: "保持联系", socialLabel: "在 X 上关注喵米游戏工坊", future: "敬请关注喵米游戏工坊的最新消息。",
+    curious: "为好奇的你而造", top: "返回顶部 ↑",
   },
 };
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("en");
+  const [preferredLanguage, setPreferredLanguage] = useState<Language | null>();
+  const [regionalLanguage, setRegionalLanguage] = useState<Language>("en");
   const [activeShot, setActiveShot] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const language = preferredLanguage ?? regionalLanguage;
   const c = copy[language];
 
   useEffect(() => {
-    const syncLanguage = () => {
-      const requested = new URLSearchParams(window.location.search).get("lang");
-      let saved: string | null = null;
-      try { saved = localStorage.getItem("meomi-language"); } catch { /* Storage may be disabled. */ }
-      setLanguage((requested === "en" || requested === "zh-Hant") ? requested : saved === "zh-Hant" ? "zh-Hant" : "en");
-    };
+    const syncLanguage = () => setPreferredLanguage(readLanguagePreference());
     syncLanguage();
     window.addEventListener("popstate", syncLanguage);
     return () => window.removeEventListener("popstate", syncLanguage);
   }, []);
+
+  useEffect(() => {
+    if (preferredLanguage !== null) return;
+
+    const controller = new AbortController();
+    fetch("/api/regional-language", { signal: controller.signal })
+      .then((response) => response.ok ? response.text() : null)
+      .then((regionDefault) => {
+        if (isLanguage(regionDefault)) setRegionalLanguage(regionDefault);
+      })
+      .catch(() => {
+        // The site can use English when Netlify geolocation is unavailable.
+      });
+
+    return () => controller.abort();
+  }, [preferredLanguage]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -87,7 +150,7 @@ export default function Home() {
   }, [language, c]);
 
   function selectLanguage(next: Language) {
-    setLanguage(next);
+    setPreferredLanguage(next);
     try { localStorage.setItem("meomi-language", next); } catch { /* The URL still retains the choice. */ }
     const url = new URL(window.location.href);
     url.searchParams.set("lang", next);
@@ -113,9 +176,10 @@ export default function Home() {
         </a>
         <div className="nav-links"><a href="#games">{c.games}</a><a href="#studio">{c.about}</a><a href="#contact">{c.contact}</a></div>
         <div className="nav-actions">
-          <div className="language-switch" role="group" aria-label="Language / 語言">
-            <button type="button" lang="en" aria-pressed={language === "en"} onClick={() => selectLanguage("en")}>EN</button><span aria-hidden="true">/</span>
-            <button type="button" lang="zh-Hant" aria-pressed={language === "zh-Hant"} onClick={() => selectLanguage("zh-Hant")}>繁中</button>
+          <div className="language-switch" role="group" aria-label={c.languageLabel}>
+            {languageOptions.map(({ value, label, name }) => (
+              <button key={value} type="button" lang={value} aria-label={name} aria-pressed={language === value} onClick={() => selectLanguage(value)}>{label}</button>
+            ))}
           </div>
           <a className="nav-cta" href="#nullstride">{c.enter} <Arrow /></a>
         </div>
@@ -163,7 +227,22 @@ export default function Home() {
         <div className="lightbox-content"><div className="lightbox-head"><p id="screenshot-title">{c.game} / {c.screenshot} {activeShot + 1} {c.of} {times.length}</p><button autoFocus type="button" onClick={() => dialog.current?.close()} aria-label={c.close}>×</button></div><img src={screenshotSource(activeShot)} alt={c.screenshotAlts[activeShot]} width={2560} height={1440} /><div className="lightbox-footer"><button type="button" onClick={() => stepShot(-1)} aria-label={c.previous}>←</button><p aria-live="polite">{c.captions[activeShot]} <span>{times[activeShot]}</span></p><button type="button" onClick={() => stepShot(1)} aria-label={c.next}>→</button></div><p className="lightbox-hint">{c.keyboard}</p></div>
       </dialog>
       <section className="statement"><p className="eyebrow">{c.intent}</p><p className="statement-type">{c.statementA} <em>{c.statementAccent}</em><br />{c.statementB}</p></section>
-      <footer id="contact"><div className="footer-brand"><img src="/meomiforge-logo.png" alt="" /><p>{language === "en" ? <>Meomi Forge<br />Studio</> : c.studio}</p></div><div className="footer-contact"><p className="eyebrow">{c.touch}</p><p className="contact-soon">{c.contactSoon}<br />{c.contactSoonB} <Arrow /></p><p className="footer-note">{c.future}</p></div><div className="footer-bottom"><span>© 2026 {c.studio}</span><span>{c.curious}</span><a href="#top">{c.top}</a></div></footer>
+      <footer id="contact">
+        <div className="footer-brand"><img src="/meomiforge-logo.png" alt="" /><p>{language === "en" ? <>Meomi Forge<br />Studio</> : c.studio}</p></div>
+        <div className="footer-contact">
+          <p className="eyebrow">{c.touch}</p>
+          <div className="contact-links">
+            <a className="contact-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <a className="contact-social" href="https://x.com/MeomiForge" aria-label={c.socialLabel}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z" />
+              </svg>
+            </a>
+          </div>
+          <p className="footer-note">{c.future}</p>
+        </div>
+        <div className="footer-bottom"><span>© 2026 {c.studio}</span><span>{c.curious}</span><a href="#top">{c.top}</a></div>
+      </footer>
     </main>
   );
 }

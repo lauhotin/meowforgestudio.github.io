@@ -74,7 +74,11 @@ footer { padding:65px 3.4vw 25px; background:#efede7; display:grid; grid-templat
 .footer-brand img { width:57px; height:57px; object-fit:contain; mix-blend-mode:multiply; }
 .footer-brand p { margin:0; }
 .footer-contact { justify-self:end; min-width:min(100%,400px); }
-.contact-soon { display:flex; align-items:flex-end; justify-content:space-between; margin:17px 0 0; padding:0 0 12px; border-bottom:1px solid var(--ink); font-size:clamp(19px,2.3vw,31px); line-height:.95; letter-spacing:-.05em; }
+.contact-links { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0 0; padding-bottom:8px; border-bottom:1px solid var(--ink); }
+.contact-email { min-width:0; font-size:clamp(18px,2.3vw,28px); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.contact-email:hover { text-decoration:underline; text-underline-offset:4px; }
+.contact-social { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border:1px solid var(--line); }
+.contact-social:hover { color:var(--paper); background:var(--ink); }
 .footer-note { margin:16px 0 0; color:#6c6970; font-size:12px; line-height:1.45; }
 .footer-bottom { grid-column:1/-1; display:flex; justify-content:space-between; padding-top:87px; font:10px "DM Mono",monospace; letter-spacing:.06em; }
 .footer-bottom a { text-decoration:underline; text-underline-offset:3px; }
@@ -85,7 +89,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #bd8aff; outline-offset
 .nav-actions { display:flex; align-items:center; gap:26px; }
 .wordmark { line-height:1.2; }
 .language-switch { display:flex; align-items:center; gap:7px; font-size:11px; }
-.language-switch button { border:0; padding:10px 4px; color:#c9becf; background:transparent; min-height:44px; }
+.language-switch button { border:0; padding:10px 4px; color:#c9becf; background:transparent; min-height:44px; white-space:nowrap; }
 .language-switch button[aria-pressed="true"] { color:#fff; text-decoration:underline; text-underline-offset:6px; }
 .hero-bottom p { max-width:390px; margin-right:25px; }
 .game-card { height:auto; min-height:0; }
@@ -134,15 +138,16 @@ figcaption>span:last-child { font:11px/1.6 "DM Mono",monospace; color:#aaa0b7; w
 .lightbox-footer p span { color:#b7a8c8; margin-left:15px; font:11px "DM Mono",monospace; }
 .lightbox-hint { color:#b7a8c8; text-align:center; font-size:11px; margin:10px 0 0; }
 [data-language="zh-Hant"] { font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif; }
-[data-language="zh-Hant"] .hero h1 { font-size:clamp(58px,9.5vw,152px); line-height:1.12; letter-spacing:-.045em; }
-[data-language="zh-Hant"] .hero h1 i { font-family:inherit; font-style:normal; letter-spacing:-.045em; margin-left:3vw; }
-[data-language="zh-Hant"] .manifesto h2 { font-size:clamp(42px,5.4vw,87px); line-height:1.22; letter-spacing:-.04em; }
-[data-language="zh-Hant"] .manifesto h2 em,[data-language="zh-Hant"] .feature-copy h2 em,[data-language="zh-Hant"] .statement-type em { font-family:inherit; font-style:normal; letter-spacing:inherit; }
-[data-language="zh-Hant"] .feature-copy h2 { line-height:1.12; letter-spacing:.01em; margin:24px 0 32px; }
-[data-language="zh-Hant"] .game-card h2 { line-height:1.1; letter-spacing:.01em; }
-[data-language="zh-Hant"] .game-long-description { line-height:1.9; max-width:440px; margin-bottom:35px; }
-[data-language="zh-Hant"] .statement-type { line-height:1.2; letter-spacing:-.04em; }
-[data-language="zh-Hant"] .eyebrow { font-family:inherit; }
+[data-language="zh-Hans"] { font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
+[data-language^="zh-"] .hero h1 { font-size:clamp(58px,9.5vw,152px); line-height:1.12; letter-spacing:-.045em; }
+[data-language^="zh-"] .hero h1 i { font-family:inherit; font-style:normal; letter-spacing:-.045em; margin-left:3vw; }
+[data-language^="zh-"] .manifesto h2 { font-size:clamp(42px,5.4vw,87px); line-height:1.22; letter-spacing:-.04em; }
+[data-language^="zh-"] .manifesto h2 em,[data-language^="zh-"] .feature-copy h2 em,[data-language^="zh-"] .statement-type em { font-family:inherit; font-style:normal; letter-spacing:inherit; }
+[data-language^="zh-"] .feature-copy h2 { line-height:1.12; letter-spacing:.01em; margin:24px 0 32px; }
+[data-language^="zh-"] .game-card h2 { line-height:1.1; letter-spacing:.01em; }
+[data-language^="zh-"] .game-long-description { line-height:1.9; max-width:440px; margin-bottom:35px; }
+[data-language^="zh-"] .statement-type { line-height:1.2; letter-spacing:-.04em; }
+[data-language^="zh-"] .eyebrow { font-family:inherit; }
 @media (max-width:1000px) {
   .screenshot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .feature-split { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -174,10 +179,10 @@ figcaption>span:last-child { font:11px/1.6 "DM Mono",monospace; color:#aaa0b7; w
   .screenshot-dialog { padding:12px; }
   .lightbox-head p { font-size:10px; }
   .lightbox-footer p { font-size:12px; }
-  [data-language="zh-Hant"] .hero h1 { font-size:12vw; line-height:1.4; }
-  [data-language="zh-Hant"] .hero h1 i { margin-left:0; }
-  [data-language="zh-Hant"] .manifesto h2 { font-size:11vw; }
-  [data-language="zh-Hant"] .statement-type { font-size:14vw; }
+  [data-language^="zh-"] .hero h1 { font-size:12vw; line-height:1.4; }
+  [data-language^="zh-"] .hero h1 i { margin-left:0; }
+  [data-language^="zh-"] .manifesto h2 { font-size:11vw; }
+  [data-language^="zh-"] .statement-type { font-size:14vw; }
 }
 @media (max-width:480px) { .screenshot-grid { grid-template-columns:1fr; } figcaption b { display:inline; margin-right:8px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
