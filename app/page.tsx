@@ -216,7 +216,14 @@ export default function Home() {
         </article>
       </section>
       <section className="feature-split">
-        <div className="feature-image-wrap"><img src="/images/nullstride-pose.webp" alt={c.poseAlt} width={1086} height={1448} loading="lazy" draggable={false} /><div className="art-watermark" aria-hidden="true">© {c.studio}</div><div className="art-shield" aria-hidden="true" /><p>{c.art}</p></div>
+        <figure className="feature-image-wrap">
+          <div className="feature-portrait">
+            <img src="/images/nullstride-pose.webp" alt={c.poseAlt} width={1086} height={1448} loading="lazy" draggable={false} />
+            <div className="art-watermark" aria-hidden="true">© {c.studio}</div>
+            <div className="art-shield" aria-hidden="true" />
+          </div>
+          <figcaption>{c.art}</figcaption>
+        </figure>
         <div className="feature-copy">
           <p className="eyebrow">{c.meet}</p><h2>{c.moveA}<br />{c.moveB}<br /><em>{c.moveC}</em></h2>
           <div className="game-long-description"><p><strong>{language === "en" ? c.game : "《零域之痕》（NULLSTRIDE）"}</strong>{c.descriptionA}</p><p>{c.descriptionB}<strong>{c.zone}</strong>{c.descriptionC}<strong>{c.core}</strong>{c.descriptionD}</p></div>
