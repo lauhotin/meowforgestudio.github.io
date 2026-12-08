@@ -8,22 +8,22 @@ const screenshotSource = (index: number) => index === 0 ? "/images/gameplay-01-u
 const times = ["00:06", "00:12", "00:18", "00:23.5", "00:31", "00:43.5"];
 const copy = {
   en: {
-    studio: "MEOMI FORGE GAME STUDIO", game: "NULLSTRIDE", home: "MEOMI FORGE GAME STUDIO home",
+    studio: "Meomi Forge Studio", game: "NULLSTRIDE", home: "Meomi Forge Studio home",
     games: "Games", about: "Studio", contact: "Contact", enter: "Enter the void", navigation: "Primary navigation",
     location: "Independent games / Hong Kong", heroA: "GAMES THAT", heroB: "LEAVE A MARK.",
-    intro: "MEOMI FORGE GAME STUDIO creates bold, kinetic worlds for players who want to feel the impact.",
+    intro: "Meomi Forge Studio creates bold, kinetic worlds for players who want to feel the impact.",
     explore: "Explore our games", scroll: "SCROLL TO DISCOVER — 2026", signal: "01 / Our signal",
     manifestoA: "We forge", manifestoAccent: "strange", manifestoB: "things for the curious.",
-    studioA: "MEOMI FORGE GAME STUDIO is a Hong Kong-based indie game studio creating small but memorable interactive experiences.",
+    studioA: "Meomi Forge Studio is a Hong Kong-based indie game studio creating small but memorable interactive experiences.",
     studioB: "We believe play is not just entertainment. It is a way to breathe, reflect, and reconnect with life.",
     development: "02 / In development", motion: "ONE WORLD IN MOTION", genre: "Action / Sci-fi", status: "In development",
-    presents: "MEOMI FORGE GAME STUDIO PRESENTS", teaser: "Cut through a fractured city where every stride rewrites the rules of the fight.",
+    presents: "Meomi Forge Studio presents", teaser: "Cut through a fractured city where every stride rewrites the rules of the fight.",
     meet: "Meet NULLSTRIDE", moveA: "MOVE", moveB: "BEYOND", moveC: "THE LINE.",
     descriptionA: " is a fast-paced sci-fi action platformer combining precision melee sword combat with high-speed, fluid parkour.",
     descriptionB: "Leap between massive structures, run along walls, and cut through corrupted machines with your blade. Venture deeper into the mysterious ",
     zone: "Null Zone", descriptionC: " in search of its hidden ", core: "Core", descriptionD: ", and uncover the secrets of this forbidden place.",
     genreLabel: "Genre", genreValue: "High-speed action", statusLabel: "Status", soon: "Coming soon", connect: "Get on the signal",
-    coverAlt: "NULLSTRIDE key art featuring the silver-haired heroine and her red energy blade", poseAlt: "NULLSTRIDE heroine crouching with a glowing red blade",
+    coverAlt: "NULLSTRIDE cover featuring the silver-haired heroine and her glowing pink blade", poseAlt: "Portrait of the silver-haired NULLSTRIDE heroine",
     art: "NULLSTRIDE / CHARACTER ART", gallery: "03 / Gameplay", galleryTitle: "Every stride. In motion.",
     galleryIntro: "Actual gameplay from NULLSTRIDE. A closer look at high-speed traversal and blade combat.",
     work: "Development footage · Work in progress", enlarge: "View full screenshot", screenshot: "Gameplay screenshot", of: "of",
@@ -31,7 +31,7 @@ const copy = {
     screenshotAlts: ["The heroine leaping above an elevated industrial platform", "The heroine running through an industrial corridor", "The heroine scaling a tall orange wall", "The heroine wall-running beside an industrial structure", "The heroine traversing the side of a high-rise structure", "The heroine striking approaching mechanical enemies with her blade"],
     close: "Close screenshot", previous: "Previous screenshot", next: "Next screenshot", keyboard: "Use ← → to browse · Esc to close",
     intent: "Made with intent", statementA: "Play", statementAccent: "outside", statementB: "the expected.",
-    touch: "Keep in touch", contactSoon: "Contact channel", contactSoonB: "coming soon", future: "Follow future transmissions from MEOMI FORGE GAME STUDIO.",
+    touch: "Keep in touch", contactSoon: "Contact channel", contactSoonB: "coming soon", future: "Follow future transmissions from Meomi Forge Studio.",
     curious: "MADE FOR THE CURIOUS", top: "Back to top ↑",
   },
   "zh-Hant": {
@@ -50,7 +50,7 @@ const copy = {
     descriptionB: "在巨型建築之間飛躍穿梭、沿著牆壁疾走，以手中利刃斬破受侵蝕的機械敵人。隨著探索不斷深入，玩家將逐步踏入神秘的",
     zone: "「零域」（Null Zone）", descriptionC: "，尋找隱藏於深處的", core: "「核心」（Core）", descriptionD: "，揭開這片禁忌之地背後的秘密。",
     genreLabel: "類型", genreValue: "高速動作", statusLabel: "狀態", soon: "敬請期待", connect: "接收最新消息",
-    coverAlt: "《零域之痕》主視覺：銀髮女主角與紅色能量劍", poseAlt: "《零域之痕》女主角手持紅色能量劍，蓄勢待發",
+    coverAlt: "《零域之痕》封面：銀髮女主角與發光的粉紅色能量劍", poseAlt: "《零域之痕》銀髮女主角肖像",
     art: "零域之痕 / 角色插畫", gallery: "03 / 實機遊玩畫面", galleryTitle: "每一步，皆是動力。",
     galleryIntro: "《零域之痕》實際遊玩截圖，近距離感受高速跑酷與刀劍戰鬥。",
     work: "開發中畫面 · 非最終版本", enlarge: "放大截圖", screenshot: "實機截圖", of: "/",
@@ -108,8 +108,8 @@ export default function Home() {
     <main data-language={language}>
       <nav className="site-nav" aria-label={c.navigation}>
         <a className="wordmark" href="#top" aria-label={c.home}>
-          <img className="nav-logo" src="/meowforge-logo.png" alt="" />
-          <span>{language === "en" ? <>MEOMI FORGE<br />GAME STUDIO</> : c.studio}</span>
+          <img className="nav-logo" src="/meomiforge-logo.png" alt="" />
+          <span>{language === "en" ? <>Meomi Forge<br />Studio</> : c.studio}</span>
         </a>
         <div className="nav-links"><a href="#games">{c.games}</a><a href="#studio">{c.about}</a><a href="#contact">{c.contact}</a></div>
         <div className="nav-actions">
@@ -135,14 +135,14 @@ export default function Home() {
         <article className="game-card" id="nullstride">
           <div className="game-card-top"><span>01</span><span>{c.genre}</span><span>{c.status}</span></div>
           <div className="game-cover-wrap">
-            <img className="game-image" src="/images/nullstride-cover.webp" alt={c.coverAlt} width={1672} height={941} draggable={false} />
+            <img className="game-image" src="/images/nullstride-cover.webp" alt={c.coverAlt} width={1670} height={941} draggable={false} />
             <div className="art-watermark" aria-hidden="true">© {c.studio}</div><div className="art-shield" aria-hidden="true" />
           </div>
           <div className="game-card-bottom"><div><p className="game-kicker">{c.presents}</p><h2>{language === "en" ? <>NULL<span>STRIDE</span></> : <>零域<span>之痕</span></>}</h2><p className="game-description">{c.teaser}</p></div><a className="discover" href="#gameplay">{c.gallery.replace("03 / ", "")} <Arrow /></a></div>
         </article>
       </section>
       <section className="feature-split">
-        <div className="feature-image-wrap"><img src="/images/nullstride-pose.webp" alt={c.poseAlt} width={1087} height={1447} loading="lazy" draggable={false} /><div className="art-watermark" aria-hidden="true">© {c.studio}</div><div className="art-shield" aria-hidden="true" /><p>{c.art}</p></div>
+        <div className="feature-image-wrap"><img src="/images/nullstride-pose.webp" alt={c.poseAlt} width={1086} height={1448} loading="lazy" draggable={false} /><div className="art-watermark" aria-hidden="true">© {c.studio}</div><div className="art-shield" aria-hidden="true" /><p>{c.art}</p></div>
         <div className="feature-copy">
           <p className="eyebrow">{c.meet}</p><h2>{c.moveA}<br />{c.moveB}<br /><em>{c.moveC}</em></h2>
           <div className="game-long-description"><p><strong>{language === "en" ? c.game : "《零域之痕》（NULLSTRIDE）"}</strong>{c.descriptionA}</p><p>{c.descriptionB}<strong>{c.zone}</strong>{c.descriptionC}<strong>{c.core}</strong>{c.descriptionD}</p></div>
@@ -163,7 +163,7 @@ export default function Home() {
         <div className="lightbox-content"><div className="lightbox-head"><p id="screenshot-title">{c.game} / {c.screenshot} {activeShot + 1} {c.of} {times.length}</p><button autoFocus type="button" onClick={() => dialog.current?.close()} aria-label={c.close}>×</button></div><img src={screenshotSource(activeShot)} alt={c.screenshotAlts[activeShot]} width={2560} height={1440} /><div className="lightbox-footer"><button type="button" onClick={() => stepShot(-1)} aria-label={c.previous}>←</button><p aria-live="polite">{c.captions[activeShot]} <span>{times[activeShot]}</span></p><button type="button" onClick={() => stepShot(1)} aria-label={c.next}>→</button></div><p className="lightbox-hint">{c.keyboard}</p></div>
       </dialog>
       <section className="statement"><p className="eyebrow">{c.intent}</p><p className="statement-type">{c.statementA} <em>{c.statementAccent}</em><br />{c.statementB}</p></section>
-      <footer id="contact"><div className="footer-brand"><img src="/meowforge-logo.png" alt="" /><p>{language === "en" ? <>MEOMI FORGE<br />GAME STUDIO</> : c.studio}</p></div><div className="footer-contact"><p className="eyebrow">{c.touch}</p><p className="contact-soon">{c.contactSoon}<br />{c.contactSoonB} <Arrow /></p><p className="footer-note">{c.future}</p></div><div className="footer-bottom"><span>© 2026 {c.studio}</span><span>{c.curious}</span><a href="#top">{c.top}</a></div></footer>
+      <footer id="contact"><div className="footer-brand"><img src="/meomiforge-logo.png" alt="" /><p>{language === "en" ? <>Meomi Forge<br />Studio</> : c.studio}</p></div><div className="footer-contact"><p className="eyebrow">{c.touch}</p><p className="contact-soon">{c.contactSoon}<br />{c.contactSoonB} <Arrow /></p><p className="footer-note">{c.future}</p></div><div className="footer-bottom"><span>© 2026 {c.studio}</span><span>{c.curious}</span><a href="#top">{c.top}</a></div></footer>
     </main>
   );
 }

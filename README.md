@@ -1,6 +1,6 @@
-# MEOMI FORGE GAME STUDIO / 喵米遊戲工坊
+# Meomi Forge Studio / 喵米遊戲工坊
 
-The official bilingual website for MEOMI FORGE GAME STUDIO and NULLSTRIDE / 零域之痕.
+The official bilingual website for Meomi Forge Studio and NULLSTRIDE / 零域之痕.
 
 Visitors can select English or Traditional Chinese. The choice is remembered in browser storage and can be shared with `?lang=en` or `?lang=zh-Hant`.
 
