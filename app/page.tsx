@@ -50,7 +50,7 @@ const copy = {
     genreLabel: "Genre", genreValue: "High-speed action", statusLabel: "Status", soon: "Coming soon", connect: "Get on the signal",
     coverAlt: "NULLSTRIDE cover featuring the silver-haired heroine and her glowing pink blade", poseAlt: "Portrait of the silver-haired NULLSTRIDE heroine",
     art: "NULLSTRIDE / CHARACTER ART", trailerTitle: "NULLSTRIDE Trailer", watchOnYouTube: "Watch on YouTube",
-    readPressKit: "Read press kit (Traditional Chinese)", downloadPressKit: "Download PDF",
+    readPressKit: "Read press kit (Traditional Chinese + English)", downloadPressKit: "Download PDF",
     gallery: "03 / Gameplay", galleryTitle: "Every stride. In motion.",
     galleryIntro: "Actual gameplay from NULLSTRIDE. A closer look at high-speed traversal and blade combat.",
     work: "Development footage · Work in progress", enlarge: "View full screenshot", screenshot: "Gameplay screenshot", of: "of",
@@ -79,7 +79,7 @@ const copy = {
     genreLabel: "類型", genreValue: "高速動作", statusLabel: "狀態", soon: "敬請期待", connect: "接收最新消息",
     coverAlt: "《零域之痕》封面：銀髮女主角與發光的粉紅色能量劍", poseAlt: "《零域之痕》銀髮女主角肖像",
     art: "零域之痕 / 角色插畫", trailerTitle: "《零域之痕》預告片", watchOnYouTube: "前往 YouTube 觀看",
-    readPressKit: "閱讀媒體資料（繁中）", downloadPressKit: "下載 PDF",
+    readPressKit: "閱讀媒體資料（繁中／英文）", downloadPressKit: "下載 PDF",
     gallery: "03 / 實機遊玩畫面", galleryTitle: "每一步，皆是動力。",
     galleryIntro: "《零域之痕》實際遊玩截圖，近距離感受高速跑酷與刀劍戰鬥。",
     work: "開發中畫面 · 非最終版本", enlarge: "放大截圖", screenshot: "實機截圖", of: "/",
@@ -108,7 +108,7 @@ const copy = {
     genreLabel: "类型", genreValue: "高速动作", statusLabel: "状态", soon: "敬请期待", connect: "接收最新消息",
     coverAlt: "《零域之痕》封面：银发女主角和她发着粉红光芒的能量剑", poseAlt: "《零域之痕》银发女主角肖像",
     art: "零域之痕 / 角色插画", trailerTitle: "《零域之痕》预告片", watchOnYouTube: "前往 YouTube 观看",
-    readPressKit: "阅读媒体资料（繁中）", downloadPressKit: "下载 PDF",
+    readPressKit: "阅读媒体资料（繁中／英文）", downloadPressKit: "下载 PDF",
     gallery: "03 / 实机游戏画面", galleryTitle: "每一步，都是动力。",
     galleryIntro: "《零域之痕》实机截图，近距离感受高速跑酷与刀剑战斗。",
     work: "开发中画面 · 非最终版本", enlarge: "放大截图", screenshot: "实机截图", of: "/",
@@ -234,7 +234,7 @@ export default function Home() {
           <div className="stat-row"><span>{c.genreLabel}</span><b>{c.genreValue}</b></div><div className="stat-row"><span>{c.statusLabel}</span><b>{c.soon}</b></div>
           <p className="press-kit-links" id="press-kit">
             <a href={pressKitPath}>{c.readPressKit}</a>
-            <a href={pressKitPath} download>{c.downloadPressKit}</a>
+            <a href={pressKitPath} download="NULLSTRIDE-Press-Kit.pdf">{c.downloadPressKit}</a>
           </p>
           <a className="text-link" href="#contact">{c.connect} <Arrow /></a>
         </div>
